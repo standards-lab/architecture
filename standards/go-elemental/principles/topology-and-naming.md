@@ -48,7 +48,10 @@ does.
 - An infrastructure library is one base module rooted at the repository, presenting the standard
   tier, with each provider a nested sub-module that has its own `go.mod`. Keeping the base and
   its providers in one repository makes a change spanning them atomic: it is made and exercised
-  together through `go.work` before any tag is cut.
+  together through `go.work` before any tag is cut. Its scenario examples, small `main` packages
+  that each run one scenario against the library, sit in a nested `examples/` module, a
+  [deliberate module boundary](release-and-ci.md#what-ships-in-a-module-zip). A package's
+  `Example` functions stay beside its source ([tests and documentation](tests-and-docs.md#the-unit-tier-black-box-and-hermetic)).
 - A template repository roots its module at `template/`, so generation copies exactly the
   subtree and never the repository's management layer.
 - A reference architecture's root module is the repository's only releasable artifact. A tool

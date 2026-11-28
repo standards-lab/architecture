@@ -63,8 +63,9 @@ further, stating the enhancement beside its link to the principle.
   acceptance suites and where each runs, the harness rules, and `doc.go` ownership of API
   documentation.
 - [Releases and CI](principles/release-and-ci.md) states the one check every repository runs,
-  currency and upgrade beside it, artifact-keyed tags, changelog discipline, and how a release
-  lands.
+  currency and upgrade beside it, artifact-keyed tags, changelog discipline, how a release
+  lands, the deliberate module boundaries, and the developer tasks: a person's, and the check's
+  sub-steps as an agent's.
 - [DSL-driven services](principles/dsl-driven-services.md) states how a service whose
   expressive content is a language of its own is integrated, and the conventions the
   standard's authored SQL declares.
