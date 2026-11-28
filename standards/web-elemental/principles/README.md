@@ -11,3 +11,5 @@ The conventions every Web Elemental repository shares. Each enhances the
 repository may enhance one further, stating the enhancement where it links to the principle.
 
 - [Packages and releases](packages-and-releases.md)
+- [Layout](layout.md)
+- [Examples](examples.md)
