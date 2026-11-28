@@ -24,9 +24,9 @@ nested module. An agent's scratch tests go in the
 [agent area](../../../principles/agent-separation.md#the-agent-area), never in `test/`.
 
 Two exceptions stay beside the source, because each works only from the package's own directory. The
-one white-box file allowed is `export_test.go`, and it exists only to export a hook for what the
-API cannot reach: a clock or a probe it cannot reach deterministically. A fixture node needs no
-hook: a test defines it on the graph the App publishes. The tests that use a hook stay beside
+one white-box file allowed is `export_test.go`, and it exists only to export a hook for what the API
+cannot reach: a clock or a probe it cannot reach deterministically. A fixture node needs no hook: a
+test defines it on the graph the App publishes. The tests that use a hook stay beside
 `export_test.go`, in the external package, since only a test file in the package's directory sees
 the hook. `example_test.go` holds the package's `Example` functions, in the external package; an
 example documents the package whose directory holds it, so in `<pkg>/test/` it would document the
@@ -34,8 +34,8 @@ example documents the package whose directory holds it, so in `<pkg>/test/` it w
 subprocess in the root [integration tier](#integration-and-acceptance-suites-and-where-each-runs).
 
 A repository's golangci-lint configuration enables the `testpackage` linter with its skip regexp
-narrowed to `export_test\.go`, so the check enforces the external test package; where each test
-file sits is held by review.
+narrowed to `export_test\.go`, so the check enforces the external test package; review holds
+where each test file sits.
 
 The tier is hermetic: `go test -race ./...` passes with no service running. A package proves
 its behavior with fakes, scripted drivers, and loopback listeners:

@@ -24,8 +24,8 @@ arrives.
 - **Site hosting** (planned): architecture published as a project site
   (`standards-lab/roadmap/index.toml`, goal `sites`, task `architecture-site`).
 - **Web Elemental standard** (built): a draft web standard beside Go Elemental, with Lit as its
-  one runtime dependency, its member catalog, and its packages-and-releases principle
-  ([standards/web-elemental/](../standards/web-elemental/)).
+  one runtime dependency, its member catalog, and its principles: packages and releases, layout,
+  and examples ([standards/web-elemental/](../standards/web-elemental/)).
 
 ## Goal records
 

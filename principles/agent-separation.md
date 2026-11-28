@@ -44,8 +44,9 @@ includes = ["mise-tasks", ".agent/mise-tasks"]
 ```
 
 The repository's Claude Code settings set `MISE_ENV=agent` in the `env` of
-`.claude/settings.json`, so an agent's mise loads the profile and a person's does not. An agent task is
-never a `hide = true` task instead, since a hidden task still sits in the person's configuration.
+`.claude/settings.json`, so an agent's mise loads the profile and a person's does not. An agent
+task is never a `hide = true` task instead, since a hidden task still sits in the person's
+configuration.
 
 The check's sub-steps are agent tasks, each wrapping a step script, so an agent runs one step at
 a time. A person's `check` runs the step scripts directly, so the person's task list carries the

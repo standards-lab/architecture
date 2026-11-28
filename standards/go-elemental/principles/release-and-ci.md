@@ -26,8 +26,8 @@ and then golangci-lint:
 - `go test -race ./...`
 - `golangci-lint run ./...`
 
-Building several packages, `go build ./...` writes no binary; a person's `build` task writes a
-module's commands to `bin/` ([tasks](#tasks)).
+`go build ./...` matches several packages, so it writes no binary; a person's `build` task writes
+a module's commands to `bin/` ([tasks](#tasks)).
 
 A repository adds what its code needs: a conventions lint after the loop, such as a SQL
 conventions lint, and an integration build tag on vet, fix, and lint, such as
@@ -130,8 +130,8 @@ and CI needs no private-module configuration.
 
 A module zip includes every committed file below its `go.mod`, `context/`, `CLAUDE.md`, and
 `.claude/` among them. Go provides no supported way to exclude them, and they cost nothing: the
-toolchain compiles only imported `.go` files, so they ship as committed. Three module boundaries are
-deliberate exceptions:
+toolchain compiles only imported `.go` files, so they ship as committed. Three module boundaries
+are deliberate exceptions:
 
 - A template's boundary at `template/` exists so the management layer never ships.
 - A repository that nests system tools in another language under `tools/` puts a `go.mod` there,
@@ -180,5 +180,5 @@ A person's tasks are `check`, `currency`, and `upgrade`; `build`, which runs
 git-ignored `bin/`; conveniences such as `fmt` and `tidy`, each wrapping a plain command;
 `integration` or `acceptance` where the repository runs such a suite locally; and tasks that start
 and stop the containers it runs against, such as `db:up`, `db:down`, and `db:reset`. The check's
-sub-steps, `test`, `vet`, and `lint`, are agent tasks.
-The repository works without mise; the tasks are a convenience.
+sub-steps, `test`, `vet`, and `lint`, are agent tasks. The repository works without mise; the
+tasks are a convenience.
