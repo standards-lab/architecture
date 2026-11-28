@@ -139,8 +139,9 @@ deliberate exceptions:
   go command stops at a directory holding a `go.mod`. That module is never tagged or required.
   [docproc's `tools/go.mod`](https://github.com/standards-lab/docproc/blob/v0.4.2/tools/go.mod) is
   an example.
-- A library with scenario examples puts them in a nested `examples/` module, so the examples'
-  dependencies stay out of the library's module. That module is never tagged.
+- An infrastructure library with scenario examples puts them in a nested `examples/` module
+  ([topology](topology-and-naming.md#module-layout-per-tier)), so the examples' dependencies stay
+  out of the library's module. That module is never tagged.
 
 ## Containers for tests and development
 
