@@ -34,10 +34,9 @@ attribute keeps the Location the caller gave it.
 ## Tests prove UTC under a non-UTC zone
 
 A test of a returned time runs with `time.Local` set to a zone other than UTC. A package's tests
-set it to Europe/London in the `TestMain` of the package's
-[test directory](tests-and-docs.md#the-unit-tier-black-box-and-hermetic), in
-`<pkg>/test/main_test.go`, which imports `time/tzdata` so the zone loads without the host's
-zoneinfo. They use an instant in London's summer, since London's winter offset is zero and an
+set it to Europe/London in the `TestMain` of
+[`<pkg>/test/main_test.go`](tests-and-docs.md#the-unit-tier-black-box-and-hermetic), which
+imports `time/tzdata` so the zone loads without the host's zoneinfo. They use an instant in London's summer, since London's winter offset is zero and an
 unconverted time prints as a UTC one does, and they compare whole values with `==`, which
 compares the Location as well as the instant.
 

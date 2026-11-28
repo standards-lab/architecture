@@ -169,17 +169,15 @@ Compose, in one layout:
 
 ## Tasks
 
-Each repository defines its developer tasks with mise. A one-line task stays inline in
-`mise.toml`; a multi-line task is a file in `mise-tasks/`, and a file at
-`mise-tasks/<group>/<member>` is the task `<group>:<member>`. A task name with more than one part
-is `<group>:<member>`, group first, joined by a colon, which is mise's namespace separator, so
-`mise run 'db:*'` matches a group.
+Each repository defines its developer tasks with mise, laid out as
+[the agent profile](../../../principles/agent-separation.md#tasks-and-the-agent-profile) states. A
+task name with more than one part is `<group>:<member>`, group first, joined by a colon, which is
+mise's namespace separator, so `mise run 'db:*'` matches a group.
 
 A person's tasks are `check`, `currency`, and `upgrade`; `build`, which runs
 `go build -o bin/ ./...` in each module that has `main` packages, putting its commands in the
 git-ignored `bin/`; conveniences such as `fmt` and `tidy`, each wrapping a plain command;
 `integration` or `acceptance` where the repository runs such a suite locally; and tasks that start
 and stop the containers it runs against, such as `db:up`, `db:down`, and `db:reset`. The check's
-sub-steps, `test`, `vet`, and `lint`, are agent tasks, each wrapping one of the check's step
-scripts, in [the agent profile](../../../principles/agent-separation.md#tasks-and-the-agent-profile).
+sub-steps, `test`, `vet`, and `lint`, are agent tasks.
 The repository works without mise; the tasks are a convenience.
