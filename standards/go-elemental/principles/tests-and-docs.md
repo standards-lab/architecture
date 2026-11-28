@@ -23,7 +23,7 @@ tree at the repository's root, which could not import a `cmd/<x>/internal/` pack
 nested module. An agent's scratch tests go in the
 [agent area](../../../principles/agent-separation.md#the-agent-area), never in `test/`.
 
-Two files stay beside the source, because each works only from the package's own directory. The
+Two exceptions stay beside the source, because each works only from the package's own directory. The
 one white-box file allowed is `export_test.go`, and it exists only to export a hook for what the
 API cannot reach: a clock or a probe it cannot reach deterministically. A fixture node needs no
 hook: a test defines it on the graph the App publishes. The tests that use a hook stay beside
