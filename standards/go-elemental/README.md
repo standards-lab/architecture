@@ -59,8 +59,9 @@ further, stating the enhancement beside its link to the principle.
   `time.UTC`, the columns and read path that keep it so, log record times, how tests prove it,
   and where a caller converts.
 - [Tests and documentation](principles/tests-and-docs.md) states the black-box unit tier and
-  where its helpers and a composition root's fixtures live, the integration and acceptance suites
-  and where each runs, the harness rules, and `doc.go` ownership of API documentation.
+  where its tests, its helpers, and a composition root's fixtures live, the integration and
+  acceptance suites and where each runs, the harness rules, and `doc.go` ownership of API
+  documentation.
 - [Releases and CI](principles/release-and-ci.md) states the one check every repository runs,
   currency and upgrade beside it, artifact-keyed tags, changelog discipline, and how a release
   lands.
