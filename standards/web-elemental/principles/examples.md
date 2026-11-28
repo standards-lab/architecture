@@ -13,5 +13,8 @@ Where a Web Elemental package's examples live. Examples are among what
 
 A package's examples go in two places:
 
-- **`demo/` pages**, which show the package working in the browser.
+- **`examples/` pages**, which show the package working in the browser. The directory is
+  `examples/`, the name
+  [Go Elemental](../../go-elemental/principles/topology-and-naming.md#module-layout-per-tier)
+  gives its scenario examples.
 - **README snippets**, which show a consumer how to use it.
