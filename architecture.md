@@ -137,6 +137,8 @@ and never loosen it:
 - [Five kinds of comment](principles/comments.md) — source carries only package documentation,
   a suppression's or a pin hold's reason, third-party provenance, and a reference to its
   governing document.
+- [What people read stays apart from what agents use](principles/agent-separation.md) — agent
+  work, state, and tasks live in `.agent/`, apart from what a person reads and runs.
 
 ## A note on "Domain Service"
 
