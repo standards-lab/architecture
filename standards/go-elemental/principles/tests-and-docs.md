@@ -15,14 +15,27 @@ rewrites or deletes it.
 
 ## The unit tier: black-box and hermetic
 
-Every test lives in an external test package (`package <pkg>_test`), co-located with the
-source it covers, and drives only the package's exported API; unexported code is covered
-through the exported entry points that use it. The one white-box file allowed is
-`export_test.go`, and it exists only to export a hook for what the API cannot reach: a clock or a
-probe it cannot reach deterministically. A fixture node needs no hook: a test defines it on the
-graph the App publishes. The tests that use a hook stay in the external package. A repository's
-golangci-lint configuration enables the `testpackage` linter with its skip regexp narrowed to
-`export_test\.go`, so the check enforces the rule.
+Every test lives in an external test package (`package <pkg>_test`) and drives only the
+package's exported API; unexported code is covered through the exported entry points that use
+it. A package's unit tests live in its `test/` directory, as `<pkg>/test/*_test.go`, with their
+fixtures in `<pkg>/test/testdata/`. The tests sit under their package rather than in one test
+tree at the repository's root, which could not import a `cmd/<x>/internal/` package or reach a
+nested module. An agent's scratch tests go in the
+[agent area](../../../principles/agent-separation.md#the-agent-area), never in `test/`.
+
+Two exceptions stay beside the source, because each works only from the package's own directory. The
+one white-box file allowed is `export_test.go`, and it exists only to export a hook for what the API
+cannot reach: a clock or a probe it cannot reach deterministically. A fixture node needs no hook: a
+test defines it on the graph the App publishes. The tests that use a hook stay beside
+`export_test.go`, in the external package, since only a test file in the package's directory sees
+the hook. `example_test.go` holds the package's `Example` functions, in the external package; an
+example documents the package whose directory holds it, so in `<pkg>/test/` it would document the
+`<pkg>/test` import path instead. A `package main` has no unit tests: its behavior is tested as a
+subprocess in the root [integration tier](#integration-and-acceptance-suites-and-where-each-runs).
+
+A repository's golangci-lint configuration enables the `testpackage` linter with its skip regexp
+narrowed to `export_test\.go`, so the check enforces the external test package; review holds
+where each test file sits.
 
 The tier is hermetic: `go test -race ./...` passes with no service running. A package proves
 its behavior with fakes, scripted drivers, and loopback listeners:
@@ -42,7 +55,9 @@ is an example.
 
 A shared test helper stays in its test package until more than one test package needs it; then
 it is hoisted into a `<pkg>test` package, following the standard library's `httptest` and `fstest`
-naming, under `internal/` unless another module's tests consume it.
+naming, under `internal/` unless another module's tests consume it. A `<pkg>test` package is an
+importable package of its own, not the `test/` directory: `store/test/` holds the tests of
+`store`, and `storetest` holds the helpers that more than one test package imports.
 
 A composition root's test fixtures live in an internal `<app>test` package even when only one test
 package consumes them. The fixtures are built over the composition the root publishes, its graph

@@ -33,6 +33,10 @@ further, stating the enhancement beside its link to the principle.
 - [Packages and releases](principles/packages-and-releases.md) states that each repository is
   one package, how a release is tagged, cut, and published, where the build output lives, how a
   layer resolves another, and how pins are kept.
+- [Layout](principles/layout.md) states where a repository's tests and build go, and how its
+  tools check the agent area.
+- [Examples](principles/examples.md) states where a package's examples live: its `examples/` pages
+  and its README snippets.
 
 ## Member repositories
 

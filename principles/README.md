@@ -26,3 +26,4 @@ a principle, tightening it for its own scope, and never loosen it.
 - [Five kinds of comment](comments.md)
 - [Reading a model card](model-cards.md)
 - [Tool-call reliability](tool-call-reliability.md)
+- [What people read stays apart from what agents use](agent-separation.md)

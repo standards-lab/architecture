@@ -26,6 +26,9 @@ and then golangci-lint:
 - `go test -race ./...`
 - `golangci-lint run ./...`
 
+`go build ./...` matches several packages, so it writes no binary; a person's `build` task writes
+a module's commands to `bin/` ([tasks](#tasks)).
+
 A repository adds what its code needs: a conventions lint after the loop, such as a SQL
 conventions lint, and an integration build tag on vet, fix, and lint, such as
 `-tags integration`, so an integration suite compiles and lints too ([tests and
@@ -127,8 +130,8 @@ and CI needs no private-module configuration.
 
 A module zip includes every committed file below its `go.mod`, `context/`, `CLAUDE.md`, and
 `.claude/` among them. Go provides no supported way to exclude them, and they cost nothing: the
-toolchain compiles only imported `.go` files, so they ship as committed. Two module boundaries are
-deliberate exceptions:
+toolchain compiles only imported `.go` files, so they ship as committed. Three module boundaries
+are deliberate exceptions:
 
 - A template's boundary at `template/` exists so the management layer never ships.
 - A repository that nests system tools in another language under `tools/` puts a `go.mod` there,
@@ -136,6 +139,9 @@ deliberate exceptions:
   go command stops at a directory holding a `go.mod`. That module is never tagged or required.
   [docproc's `tools/go.mod`](https://github.com/standards-lab/docproc/blob/v0.4.2/tools/go.mod) is
   an example.
+- An infrastructure library with scenario examples puts them in a nested `examples/` module
+  ([topology](topology-and-naming.md#module-layout-per-tier)), so the examples' dependencies stay
+  out of the library's module. That module is never tagged.
 
 ## Containers for tests and development
 
@@ -159,14 +165,20 @@ Compose, in one layout:
 - Every published port binds `127.0.0.1` and moves with an environment variable, such as
   `POSTGRES_PORT`, and the repository's settings that name the port follow the variable. Where an
   application's settings keep their own ports instead, the repository's documentation says so.
-- mise tasks drive compose directly; no shell script backs a harness.
+- A harness's tasks run compose themselves, inline or as a file task; no task hands compose to a
+  separate script.
 
 ## Tasks
 
-Each repository defines its developer tasks in `mise.toml`: `check`, `currency`, and `upgrade`, and
-beside them conveniences such as `test`, `vet`, `fmt`, `tidy`, and `lint`, each wrapping a plain
-command, plus `integration` or `acceptance` where the repository runs such a suite locally, and
-tasks that start and stop the containers it runs against, such as `db:up`, `db:down`, and
-`db:reset`. A task name with more than one part is `<group>:<member>`, group first, joined by a
-colon, which is mise's namespace separator, so `mise run 'db:*'` matches a group. The repository
-works without mise; the tasks are a convenience.
+Each repository defines its developer tasks with mise, laid out as
+[the agent profile](../../../principles/agent-separation.md#tasks-and-the-agent-profile) states. A
+task name with more than one part is `<group>:<member>`, group first, joined by a colon, which is
+mise's namespace separator, so `mise run 'db:*'` matches a group.
+
+A person's tasks are `check`, `currency`, and `upgrade`; `build`, which runs
+`go build -o bin/ ./...` in each module that has `main` packages, putting its commands in the
+git-ignored `bin/`; conveniences such as `fmt` and `tidy`, each wrapping a plain command;
+`integration` or `acceptance` where the repository runs such a suite locally; and tasks that start
+and stop the containers it runs against, such as `db:up`, `db:down`, and `db:reset`. The check's
+sub-steps, `test`, `vet`, and `lint`, are agent tasks. The repository works without mise; the
+tasks are a convenience.
