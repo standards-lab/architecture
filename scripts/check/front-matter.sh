@@ -2,14 +2,7 @@
 # The check's front-matter step: every page, each markdown file outside context/, CLAUDE.md, and
 # STANDARDS.md, opens with the front matter its type requires. Reads no network.
 set -euo pipefail
-
-cd "$(dirname "$0")/../.."
-
-fail=0
-err() {
-  echo "FAIL: $*" >&2
-  fail=1
-}
+source "$(dirname "$0")/lib.sh"
 
 mapfile -t markdown_outside_gitignore < <(git ls-files --cached --others --exclude-standard -- '*.md' | sort)
 
@@ -52,4 +45,4 @@ for file in "${markdown_outside_gitignore[@]}"; do
   done
 done
 
-exit "$fail"
+finish

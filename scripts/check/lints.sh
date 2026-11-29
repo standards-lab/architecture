@@ -2,8 +2,7 @@
 # The check's lints step: lint-context and lint-references pass on the repository, each run even
 # when the other fails. Reads no network.
 set -uo pipefail
-
-cd "$(dirname "$0")/../.."
+source "$(dirname "$0")/lib.sh"
 
 run_lint() {
   if ! command -v "$1" >/dev/null; then
@@ -13,8 +12,7 @@ run_lint() {
   "$1"
 }
 
-fail=0
 run_lint lint-context || fail=1
 run_lint lint-references || fail=1
 
-exit "$fail"
+finish

@@ -2,14 +2,7 @@
 # The check's links step: every relative link in the repository's markdown resolves. Reads no
 # network.
 set -euo pipefail
-
-cd "$(dirname "$0")/../.."
-
-fail=0
-err() {
-  echo "FAIL: $*" >&2
-  fail=1
-}
+source "$(dirname "$0")/lib.sh"
 
 mapfile -t markdown_outside_gitignore < <(git ls-files --cached --others --exclude-standard -- '*.md' | sort)
 
@@ -49,4 +42,4 @@ for file in "${markdown_outside_gitignore[@]}"; do
   done < <(link_targets_outside_code "$file")
 done
 
-exit "$fail"
+finish
