@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# The check's lints step: lint-context and lint-references pass on the repository, each run even
+# when the other fails. Reads no network.
+set -uo pipefail
+source "$(dirname "$0")/lib.sh"
+
+run_lint() {
+  if ! command -v "$1" >/dev/null; then
+    echo "FAIL: $1 is not on PATH; run mise install" >&2
+    return 1
+  fi
+  "$1"
+}
+
+run_lint lint-context || fail=1
+run_lint lint-references || fail=1
+
+finish
