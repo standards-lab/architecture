@@ -50,7 +50,8 @@ does.
   its providers in one repository makes a change spanning them atomic: it is made and exercised
   together through `go.work` before any tag is cut. Its scenario examples, small `main` packages
   that each run one scenario against the library, sit in a nested `examples/` module, a
-  [deliberate module boundary](release-and-ci.md#what-ships-in-a-module-zip). A package's
+  [deliberate module boundary](release-and-ci.md#what-ships-in-a-module-zip). Each scenario is a
+  `main` package in its own directory, `examples/<scenario>`, never at the module root. A package's
   `Example` functions stay beside its source
   ([tests and documentation](tests-and-docs.md#the-unit-tier-black-box-and-hermetic)).
 - A template repository roots its module at `template/`, so generation copies exactly the

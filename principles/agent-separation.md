@@ -27,6 +27,15 @@ Agent state, what an agent keeps between sessions, lives in `.agent/state/`, whi
 repository's `.gitignore` lists. A goal record is not agent state: a person reads it, so it stays
 tracked in the [working context](context-architecture.md), under `context/goals/`.
 
+A tool's own output is not agent state either. A non-Go tool's publish and pack output, and a
+tool's runtime state and measurement output, go in `.state/` at the repository's root, which the
+repository's `.gitignore` also lists: a gateway keeps its runtime state in `.state/gateway/`, and
+a benchmark writes its results to `.state/bench/`. `.state/` holds what the repository's tools
+produce, and `.agent/state/` what an agent keeps.
+
+A project with its own toolchain inside a repository, such as a service's web client, keeps its
+own `.agent/` and agent profile, and the root's `.agent/` serves the rest of the repository.
+
 ## Tasks and the agent profile
 
 A repository's tasks run through [mise](https://mise.jdx.dev). A one-line task stays inline in
@@ -47,6 +56,11 @@ The repository's Claude Code settings set `MISE_ENV=agent` in the `env` of
 `.claude/settings.json`, so an agent's mise loads the profile and a person's does not. An agent
 task is never a `hide = true` task instead, since a hidden task still sits in the person's
 configuration.
+
+A template that [`gonew`](https://pkg.go.dev/golang.org/x/tools/cmd/gonew) copies defines its
+agent tasks inline in `mise.agent.toml` instead, each running its step script through `bash`:
+`gonew` drops executable bits, and mise skips a file task that is not executable. A generator that
+sets file modes ships file tasks.
 
 The check's sub-steps are agent tasks, each wrapping a step script, so an agent runs one step at
 a time. A person's `check` runs the step scripts directly, so the person's task list carries the

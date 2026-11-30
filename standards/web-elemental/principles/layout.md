@@ -15,10 +15,23 @@ which defines the agent area and the agent's tasks, and states what the standard
 
 A package's tests stay in `test/`.
 
+A test that runs in a browser starts the browser in a network namespace of its own, with only
+loopback up, so a change to the machine's network never aborts a page's requests. web-tooling
+v0.2.0's `launch()` starts the browser this way. Creating the namespace takes an unprivileged user
+namespace, so a repository's CI allows them before it runs the check.
+
 ## The build
 
 The build writes to `dist/`, which
 [lives only in a release's tree](packages-and-releases.md#releases).
+
+## The check
+
+A person's `check` runs the repository's step scripts in a fixed order and stops at the first
+failure. Each step is also a `check:<step>`
+[agent task](../../../principles/agent-separation.md#tasks-and-the-agent-profile), and an agent
+task whose step reads the build depends on the `build` task. Each step script and the `build` task
+run the preflight script themselves, so no task is a hidden `preflight` task.
 
 ## The agent area
 

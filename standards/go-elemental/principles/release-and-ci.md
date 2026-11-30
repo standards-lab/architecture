@@ -18,7 +18,7 @@ failing gate; the two lints both run. For every module in the repository's modul
 workspace file disabled (`GOWORK=off`) so a broken version pin fails it, it runs the Go SDK's gates
 and then golangci-lint:
 
-- `go build ./...`
+- `go build -o /dev/null ./...`
 - `go vet ./...`
 - a `gofmt -l` formatting check
 - `go fix -diff ./...`
@@ -26,8 +26,8 @@ and then golangci-lint:
 - `go test -race ./...`
 - `golangci-lint run ./...`
 
-`go build ./...` matches several packages, so it writes no binary; a person's `build` task writes
-a module's commands to `bin/` ([tasks](#tasks)).
+The build gate discards its output, since `go build` writes a binary when `./...` matches a single
+`main` package; a person's `build` task writes a module's commands to `bin/` ([tasks](#tasks)).
 
 A repository adds what its code needs: a conventions lint after the loop, such as a SQL
 conventions lint, and an integration build tag on vet, fix, and lint, such as
