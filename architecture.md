@@ -134,11 +134,15 @@ and never loosen it:
   authoritative home.
 - [A standalone tool beside the library](principles/tool-beside-library.md) — an operator's use
   case ships as a command beside the library.
+- [A service's client module](principles/service-client-module.md) — everything that crosses a
+  service's boundary ships in one module its callers import without the service's dependencies.
 - [Five kinds of comment](principles/comments.md) — source carries only package documentation,
   a suppression's or a pin hold's reason, third-party provenance, and a reference to its
   governing document.
 - [What people read stays apart from what agents use](principles/agent-separation.md) — agent
   work, state, and tasks live in `.agent/`, apart from what a person reads and runs.
+- [Data becomes immutable once an association uses it](principles/association-immutability.md) —
+  stored data stays editable until a record first associates with it.
 
 ## A note on "Domain Service"
 
