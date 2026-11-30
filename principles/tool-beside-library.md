@@ -24,3 +24,14 @@ them forces one audience to carry the other's dependencies.
 
 [sqlate's `sqlint`](https://github.com/standards-lab/sqlate/tree/sqlint/v0.4.0/sqlint)
 is an example.
+
+## A library that several hosts build from settings
+
+When the command and other hosts each build the library from settings, the library exports the
+settings and the code that builds it from them. Each host keeps only what differs between hosts:
+its transport, its environment, and its reports. A host that copies the command's configuration
+code instead has to change with every settings change, or it accepts different settings than the
+command does.
+[docinfer's `profile` package](https://github.com/standards-lab/docinfer/tree/v0.7.0/profile),
+which builds a pipeline from a profile's settings and the clients its host passes in, is an
+example.

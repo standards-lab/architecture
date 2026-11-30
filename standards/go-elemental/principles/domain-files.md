@@ -20,10 +20,13 @@ Service is the package's API; the data access beneath it stays unexported.
 - `entities.go` holds the shapes the operations take and return.
 - `errors.go` holds the errors the domain adds, worded in the domain's terms.
 
-A web service's domain adds `handler.go`, its routes. A CLI's domain adds `commands.go`, which holds
+A web service's domain adds `handler.go`, its routes. A domain that handles a work queue's
+deliveries adds `worker.go`, which holds the handler the queue runs for each delivery. A CLI's domain adds `commands.go`, which holds
 the command functions, their flag structs, and the parsers for the CLI's argument syntax, and
 `output.go`, which holds the writers and record layouts the commands print with. A file appears only
 when the domain has that role: a domain with no object store has no `storage.go`.
+[Bunrei's `domain/jobs`](https://github.com/JaimeStill/capstone-bunrei/tree/b14c351f92116997c89451b15d03ab7b079194cb/domain/jobs),
+with `handler.go` and `worker.go`, is an example.
 
 A CLI command package with no `Service` or store keeps `commands.go` and `output.go` and names each other file by the concern it holds.
 [cmd/docproc's
