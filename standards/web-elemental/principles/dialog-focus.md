@@ -39,7 +39,10 @@ platform's focusing steps leaves no script to drift from them.
 
 ## Where it is expressed
 
-web-components at `7abb4d8` opens `sl-drawer` on its heading, in [`drawer.ts`](https://github.com/standards-lab/web-components/blob/7abb4d81a193a167e039aa0f7a19c9df9eb4e789/src/drawer.ts),
-and `sl-settings` on its checked radio unless its dialog marks something `autofocus`, in
+web-components v0.4.0 at `a9136e5` opens a modal `sl-drawer` on the child its `initial-focus`
+names, else on its heading, in [`drawer.ts`](https://github.com/standards-lab/web-components/blob/a9136e554a874b4286da6b90b9fa1d56be65aefa/src/drawer.ts),
+and its [dialog-focus test](https://github.com/standards-lab/web-components/blob/a9136e554a874b4286da6b90b9fa1d56be65aefa/test/browser/dialog-focus.test.ts)
+opens every example dialog and checks where focus lands. web-components at `7abb4d8` opens
+`sl-settings` on its checked radio unless its dialog marks something `autofocus`, in
 [`settings.ts`](https://github.com/standards-lab/web-components/blob/7abb4d81a193a167e039aa0f7a19c9df9eb4e789/src/settings.ts). Mikoshi's chat client at `47edd2f` opens each of its
 dialogs this way, as its [dialog tests](https://github.com/JaimeStill/capstone-mikoshi/blob/47edd2f9a836491622239af728e11b6433f08389/web/test/browser/dialogs.test.ts) check.

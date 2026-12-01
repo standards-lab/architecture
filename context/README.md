@@ -25,7 +25,7 @@ arrives.
   (`standards-lab/roadmap/index.toml`, goal `sites`, task `architecture-site`).
 - **Web Elemental standard** (built): a draft web standard beside Go Elemental, with Lit as its
   one runtime dependency, its member catalog, and its principles: packages and releases, layout,
-  examples, stable layout, app keys, dialog focus, and focused workspaces
+  examples, stable layout, app keys, dialog focus, focused workspaces, and scroll regions
   ([standards/web-elemental/](../standards/web-elemental/)).
 
 ## Goal records
