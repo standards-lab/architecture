@@ -37,6 +37,14 @@ further, stating the enhancement beside its link to the principle.
   tools check the agent area.
 - [Examples](principles/examples.md) states where a package's examples live: its `examples/` pages
   and its README snippets.
+- [Stable layout](principles/stable-layout.md) states that nothing shifts layout as data arrives,
+  and that a value breaks only between its segments.
+- [Keys belong to the app](principles/app-keys.md) states which layer binds keys, and the single
+  keys, Escape, and composer keys an app binds.
+- [Where a dialog opens its focus](principles/dialog-focus.md) states where focus lands as a dialog
+  opens, and that the platform's `autofocus` puts it there.
+- [Focused workspaces](principles/focused-workspaces.md) states that a workspace focuses one
+  feature, opens its other tools on demand, and raises a quiet notice rather than a toast.
 
 ## Member repositories
 

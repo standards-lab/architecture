@@ -52,13 +52,14 @@ architecture's.
 
 ## What belongs here
 
-This repository holds what has generalized past one repository: a principle, a definition, a
+This repository holds what has generalized past one implementation: a principle, a definition, a
 convention. Nothing a reader can infer from a repository's source belongs here. A repository's
 implementation is documented in the repository, in its README, its package documentation, and
 its source, and a page here that restates a repository's implementation is a defect. A page
-arrives only from validated code: a principle becomes a page once more than one repository's
-merged code expresses it. A principle no code follows yet stays a note in the repository that
-owns it.
+arrives only from validated code: a principle becomes a page once merged code shows it holding
+repeatedly, across repositories or repeatedly within one. A principle that is obvious once
+discovered and proves itself several times in one repository is written then, without waiting for
+a second. A principle no code follows yet stays a note in the repository that owns it.
 
 ## Page metadata
 
