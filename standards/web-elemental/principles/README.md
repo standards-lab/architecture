@@ -13,3 +13,7 @@ repository may enhance one further, stating the enhancement where it links to th
 - [Packages and releases](packages-and-releases.md)
 - [Layout](layout.md)
 - [Examples](examples.md)
+- [Stable layout](stable-layout.md)
+- [Keys belong to the app](app-keys.md)
+- [Where a dialog opens its focus](dialog-focus.md)
+- [Focused workspaces](focused-workspaces.md)

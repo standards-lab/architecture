@@ -25,7 +25,7 @@ authority it is, and every other layer refers to that definition by link.
   README, its documentation, and its source.
 - A repository's place in the architecture is one entry of the architecture's catalog: a
   description and a link, and nothing deeper.
-- A principle, a definition, or a convention that has generalized past one repository is
+- A principle, a definition, or a convention that has generalized past one implementation is
   defined in the architecture's pages.
 - A workflow's mechanics are defined in the one file of the workflow skill that owns them.
 - Direction that is in flight and not yet settled is defined in the working context of the
