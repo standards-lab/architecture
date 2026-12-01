@@ -45,6 +45,8 @@ further, stating the enhancement beside its link to the principle.
   opens, and that the platform's `autofocus` puts it there.
 - [Focused workspaces](principles/focused-workspaces.md) states that a workspace focuses one
   feature, opens its other tools on demand, and raises a quiet notice rather than a toast.
+- [Scroll regions](principles/scroll-regions.md) states that content that scrolls sits in its own
+  region, so the page never scrolls and the tools beside it stay in view.
 
 ## Member repositories
 
