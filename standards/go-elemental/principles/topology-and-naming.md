@@ -59,9 +59,11 @@ does.
 - A reference architecture's root module is the repository's only releasable artifact. A tool
   the repository carries, such as `tools/<name>`, is a nested module of its own, so the tool's
   dependencies never enter the service's module.
-- A package is split from its parent by growth or by dependency weight, never by topic alone: a
-  sub-package is earned when its contents are a growth area or when a dependency is heavy enough
-  that the rest of the module should not compile it.
+- A package is split from its parent by domain, by growth, or by dependency weight. A domain earns
+  its own package when it has its own responsibility and contract and can change without the
+  others changing. Growth earns one when the contents are a growth area, and dependency weight
+  when a dependency is heavy enough that the rest of the module should not compile it. A topic
+  that only groups files is not a domain.
 
 ## Where a package's events live
 
