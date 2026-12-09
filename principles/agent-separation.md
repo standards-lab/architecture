@@ -66,8 +66,10 @@ The check's sub-steps are agent tasks, each wrapping a step script, so an agent 
 a time. A person's `check` runs the step scripts directly, so the person's task list carries the
 check and not its parts.
 
-A repository ships no profile beyond `agent`, and its `.gitignore` lists `mise.local.toml`, so one
-machine's own settings never enter the repository.
+Beside `agent`, a repository may ship a profile that holds only tools, in its `[tools]` table,
+named for the `MISE_ENV` that reads it: `mise.ci.toml` for continuous integration, or
+`mise.bench.toml` for a benchmark run. The repository's `.gitignore` lists `mise.local.toml`, so
+one machine's own settings never enter the repository.
 
 ## Go never builds the agent area
 
