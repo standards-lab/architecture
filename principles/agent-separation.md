@@ -53,9 +53,10 @@ includes = ["mise-tasks", ".agent/mise-tasks"]
 ```
 
 The repository's Claude Code settings set `MISE_ENV=agent` in the `env` of
-`.claude/settings.json`, so an agent's mise loads the profile and a person's does not. An agent
-task is never a `hide = true` task instead, since a hidden task still sits in the person's
-configuration.
+`.claude/settings.json`, so an agent's mise loads the profile and a person's does not. Under it,
+`mise config get` with no file reads `mise.agent.toml`, so a script that reads a pin names the file:
+`mise config get -f mise.toml`. An agent task is never a `hide = true` task instead, since a hidden
+task still sits in the person's configuration.
 
 A template that [`gonew`](https://pkg.go.dev/golang.org/x/tools/cmd/gonew) copies defines its
 agent tasks inline in `mise.agent.toml` instead, each running its step script through `bash`:

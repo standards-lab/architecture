@@ -48,6 +48,10 @@ its behavior with fakes, scripted drivers, and loopback listeners:
 - **Handlers** run through recorded requests with no listener; a test that must listen binds
   port 0 and reads the assigned port back, never a fixed port.
 
+A test that shows nothing else happens runs inside a
+[`testing/synctest`](https://pkg.go.dev/testing/synctest) bubble, never with an exported hook or a
+fixed sleep.
+
 A test that reads data outside its module's zip, such as a nested system tool's committed goldens
 read in place, skips when that tree is absent, as it is in the module zip, naming what is missing.
 A file missing within the repository, where the tree is present, fails the test.
@@ -104,7 +108,8 @@ sake.
 A library whose infrastructure an integration suite exercises ships the toolkit beside it: a
 runner that launches a program as its binary and drives it through its output, its signals, and
 its exit code, and a client a suite drives a running service through. A suite builds its harness
-on them, and the harnesses follow these rules:
+on them. "Harness" here means a test harness; the word's other meaning is an agent harness, and
+prose qualifies it where both could apply. The harnesses follow these rules:
 
 - **A stall is a finding, never a sleep.** Every wait is a poll on an observable condition,
   bounded by the toolkit's failsafe or a multiple of it, and a wait that runs out fails the test.

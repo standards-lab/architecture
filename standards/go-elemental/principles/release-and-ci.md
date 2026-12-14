@@ -85,6 +85,9 @@ Each artifact keeps its own `CHANGELOG.md` in Keep-a-Changelog form: dated headi
 between cuts, and link-reference definitions resolving each bracketed heading to its compare or
 tag URL. There is no umbrella version spanning a base module and its sub-modules.
 
+An update that changes nothing a consumer builds, such as tooling, CI, or tests, tags no release. A
+dependency bump or a fix is a patch, and before v1 a feature or a break is a minor.
+
 Each repository has one release workflow, triggered by a pushed tag. A repository with one
 artifact names its path and changelog in the workflow. A repository with sub-modules derives the
 module's path prefix and changelog from the tag. A repository that also releases nested system
@@ -160,13 +163,13 @@ Compose, in one layout:
   image has no `HEALTHCHECK`, and compose waits on it as running.
 - A stack starts with `docker compose up -d --wait --build` and stops with
   `docker compose down`.
-- A test-only harness keeps its data on tmpfs, so every start is empty. A development stack keeps
+- A test-only stack keeps its data on tmpfs, so every start is empty. A development stack keeps
   its data in named volumes, which `<group>:down` keeps and `<group>:reset` deletes.
 - Every published port binds `127.0.0.1` and moves with an environment variable, such as
   `POSTGRES_PORT`, and the repository's settings that name the port follow the variable. Where an
   application's settings keep their own ports instead, the repository's documentation says so.
-- A harness's tasks run compose themselves, inline or as a file task; no task hands compose to a
-  separate script.
+- A stack's tasks run compose themselves, inline or as a file task; no task hands compose to a
+  separate script. Their group names what the stack runs, such as `blob:` or `db:`.
 
 ## Tasks
 

@@ -61,8 +61,10 @@ copied by the upgrade from the tool manager's pin of the same tool, so it never 
 Indirect dependencies are left to the ecosystem's resolver. A component pins and bumps the
 dependencies it names, and the resolver (`go mod tidy`, in Go) settles what those require;
 the currency report names only what the component chose. A released binary's lock file, such as a
-Cargo.lock, is the exception: the lock is exactly what the binary links, so the currency report
-names its indirect dependencies too, and the upgrade moves them.
+Cargo.lock, is one exception: the lock is exactly what the binary links, so the currency report
+names its indirect dependencies too, and the upgrade moves them. A published advisory is the other:
+an indirect package in a lock that one reaches moves to a fixed release its dependents' ranges
+admit, though the currency report doesn't name it.
 
 A linter pinned at `latest` makes the gate irreproducible; pinned and left alone it falls behind
 the language it checks. The resolution is an explicit version, bumped when upstream releases.
