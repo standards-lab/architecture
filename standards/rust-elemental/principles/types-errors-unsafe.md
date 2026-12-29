@@ -20,7 +20,7 @@ wrong gets past the edge, and what can't be read there costs as little as possib
 - An optional part that can't be read is marked unreadable, and what it belongs to is still read.
 - A word that this version doesn't know is kept as it came, since a newer service may send it.
 
-[`entry.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/mikoshi/mikoshi-domain/src/entry.rs)
+[`entry.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/mikoshi/mikoshi-domain/src/entry.rs)
 is an example. Before it, one bad entry failed its page and every page after it.
 
 ## Errors
@@ -35,7 +35,7 @@ is an example. Before it, one bad entry failed its page and every page after it.
 `unsafe` is denied for the whole workspace. A function that calls the platform may allow it for itself, by
 `#[expect(unsafe_code, reason = "…")]`, with a `// SAFETY:` comment on each block. `expect` is used and
 not `allow`, because it warns once it is no longer needed.
-[`leave` in `talk.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video-helper/src/talk.rs)
+[`leave` in `talk.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-video-helper/src/talk.rs)
 is an example.
 
 ## The lints

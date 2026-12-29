@@ -16,7 +16,7 @@ framework is replaced.
 
 Only a backend crate depends on the UI framework. State is plain data in a crate with no UI crate beneath
 it, and is tested there without a window. Components paint through the window contract.
-[`native-contract`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-contract/src/lib.rs)
+[`native-contract`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-contract/src/lib.rs)
 holds the rules every backend has to pass, and a second backend without a window is what shows that the
 contract isn't the first one's.
 
@@ -43,7 +43,7 @@ same one, and one place runs it. Selecting text and turning the wheel stay in th
 A native client keeps [this rule](../../../principles/interfaces.md) itself, since no browser does any of it. A key
 presses only a control that a frame has shown to have the focus. The moment that a button has to stand before
 an approval counts was half a second in the one place that needed it.
-[`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
+[`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-interaction/src/lib.rs)
 holds both, and that a click ends on the control that it began on, which a browser sees to by itself.
 
 ## Every control has a name
@@ -57,7 +57,7 @@ them. For that, every screen and state opens directly in a development build.
 
 A program ends, stores its files, trusts certificates, and opens links as its system expects, by an open
 standard where there is one and by the host's published contract where there is none.
-[A table of what each host expects](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/hosts.md)
+[A table of what each host expects](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/docs/hosts.md)
 is where a client starts. Only Linux's column was built and used, apart from certificates, which are tested on
 Linux, macOS, and Windows. The client goes by the certificates that the system trusts, and has no setting that
 turns the check off.

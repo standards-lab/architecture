@@ -61,26 +61,26 @@ They live in one repository until a second client uses them.
 
 | Layer | Crate | Purpose |
 |-------|-------|---------|
-| Foundations | [native-core](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-core/src/lib.rs) | A client's requests and answers as plain data, with no transport. |
-| Foundations | [native-interface](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interface/src/lib.rs) | What a window has for a person to use, as plain data: controls, their order, and what a key means. |
-| Foundations | [native-tokens](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-tokens/src/lib.rs) | Design tokens read from TOML, and the arithmetic that resolves and checks a palette. |
-| Foundations | [native-markdown](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-markdown/src/lib.rs) | Markdown parsed while it arrives, with selection and copying. |
-| Foundations | [native-picture](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-picture/src/lib.rs) | Pictures decoded within a stated memory. |
-| Platform services | [native-http](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/lib.rs) | Sends requests over HTTP and TLS, runs them, and keeps the client's files. |
-| Platform services | [native-catalog](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-catalog/src/lib.rs) | The token sets and fonts a program offers, from what ships, the system, and the person. |
-| Platform services | [native-lifecycle](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-lifecycle/src/lib.rs) | Starts a program's parts in layers, stops them in reverse, and runs it as one copy. |
-| Platform services | [native-open](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-open/src/lib.rs) | Hands a file to the program a person's system has for it. |
-| Platform services | [native-pdf](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-pdf/src/lib.rs) | A PDF's pages as pictures, drawn in a process of their own. |
-| Platform services | [native-sound](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-sound/src/lib.rs) | Decodes and plays a sound file. |
-| Platform services | [native-video](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video/src/lib.rs) | Plays a video on Linux, in time with its sound. |
-| Platform services | [native-video-helper](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video-helper/src/main.rs) | The confined program that decodes a video for `native-video`. |
-| Platform services | [native-fixture](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-fixture/src/lib.rs) | A service on loopback that tests script. |
-| Window contract | [native-surface](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-surface/src/lib.rs) | What a backend provides: places, text, paths, pictures, and what a person did. |
-| Window contract | [native-interaction](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs) | The rules of where a person is and what an event means, by values alone. |
-| Window contract | [native-view](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-view/src/lib.rs) | What a component shows itself with: a frame to place and paint in, and lists of any length. |
-| Window contract | [native-frame](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-frame/src/lib.rs) | The order of the work within one window's frame. |
-| Window contract | [native-design](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-design/src/lib.rs) | The theme, the glyphs, and where each part of a layout goes. |
-| Window contract | [native-contract](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-contract/src/lib.rs) | The rules every page and backend must pass, as tests. |
-| Backends | [native-egui](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-egui/src/lib.rs) | The window, text, painting, and text fields, on egui. |
-| Backends | [native-headless](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-headless/src/lib.rs) | A backend without a window, for tests. |
-| Components | [native-components](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-components/src/lib.rs) | The components a client's screens are built from. |
+| Foundations | [native-core](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-core/src/lib.rs) | A client's requests and answers as plain data, with no transport. |
+| Foundations | [native-interface](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-interface/src/lib.rs) | What a window has for a person to use, as plain data: controls, their order, and what a key means. |
+| Foundations | [native-tokens](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-tokens/src/lib.rs) | Design tokens read from TOML, and the arithmetic that resolves and checks a palette. |
+| Foundations | [native-markdown](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-markdown/src/lib.rs) | Markdown parsed while it arrives, with selection and copying. |
+| Foundations | [native-picture](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-picture/src/lib.rs) | Pictures decoded within a stated memory. |
+| Platform services | [native-http](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-http/src/lib.rs) | Sends requests over HTTP and TLS, runs them, and keeps the client's files. |
+| Platform services | [native-catalog](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-catalog/src/lib.rs) | The token sets and fonts a program offers, from what ships, the system, and the person. |
+| Platform services | [native-lifecycle](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-lifecycle/src/lib.rs) | Starts a program's parts in layers, stops them in reverse, and runs it as one copy. |
+| Platform services | [native-open](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-open/src/lib.rs) | Hands a file to the program a person's system has for it. |
+| Platform services | [native-pdf](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-pdf/src/lib.rs) | A PDF's pages as pictures, drawn in a process of their own. |
+| Platform services | [native-sound](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-sound/src/lib.rs) | Decodes and plays a sound file. |
+| Platform services | [native-video](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-video/src/lib.rs) | Plays a video on Linux, in time with its sound. |
+| Platform services | [native-video-helper](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-video-helper/src/main.rs) | The confined program that decodes a video for `native-video`. |
+| Platform services | [native-fixture](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-fixture/src/lib.rs) | A service on loopback that tests script. |
+| Window contract | [native-surface](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-surface/src/lib.rs) | What a backend provides: places, text, paths, pictures, and what a person did. |
+| Window contract | [native-interaction](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-interaction/src/lib.rs) | The rules of where a person is and what an event means, by values alone. |
+| Window contract | [native-view](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-view/src/lib.rs) | What a component shows itself with: a frame to place and paint in, and lists of any length. |
+| Window contract | [native-frame](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-frame/src/lib.rs) | The order of the work within one window's frame. |
+| Window contract | [native-design](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-design/src/lib.rs) | The theme, the glyphs, and where each part of a layout goes. |
+| Window contract | [native-contract](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-contract/src/lib.rs) | The rules every page and backend must pass, as tests. |
+| Backends | [native-egui](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-egui/src/lib.rs) | The window, text, painting, and text fields, on egui. |
+| Backends | [native-headless](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-headless/src/lib.rs) | A backend without a window, for tests. |
+| Components | [native-components](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-components/src/lib.rs) | The components a client's screens are built from. |

@@ -19,7 +19,7 @@ A repository keeps a short list of the failures that would cost a person somethi
 back, such as lost work, a message sent twice, an action approved that nobody approved, or a secret
 shown on a screen. Beside each, the list names the tests that guard it, and says what no test guards
 yet. When tests are cut to save time, the list shows what the cut would give up.
-[spike-rust-clients' list](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/critical-bases.md)
+[spike-rust-clients' list](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/docs/critical-bases.md)
 is an example.
 
 ## A behavior is tested once, where it is decided
@@ -27,7 +27,7 @@ is an example.
 A rule that belongs to a button is tested on the button, not again on every screen that has one. A
 layer above tests only what it adds. Repetition shows when something breaks: in one client a single
 fault made 111 of 158 stress tests fail with the same message
-([the measurement](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/decisions/0019-economical-tests.md)).
+([the measurement](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/docs/decisions/0019-economical-tests.md)).
 
 ## Before a merge, what the change can affect
 

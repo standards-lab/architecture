@@ -68,10 +68,10 @@ throw away.
 ## Where it is expressed
 
 Each rule was learned while a person used
-[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients/tree/1c754aee), a native client for
+[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients/tree/spike-end), a native client for
 Mikoshi, and all but two were followed there in more than one place. The wait before a press that can't be
 taken back, and the result that outranks its story, were each needed in one. Its
-[design principles](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/design-principles.md)
+[design principles](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/docs/design-principles.md)
 name what taught each one and the test that holds it, where there is one, and mark those that were only begun.
 On the web, [focused workspaces](../standards/web-elemental/principles/focused-workspaces.md) had already come
 to the rule on messages, [stable layout](../standards/web-elemental/principles/stable-layout.md) keeps things
