@@ -37,14 +37,14 @@ before. Tests of load, scale, endurance, and speed are kept apart from the suite
 long and need a quiet machine. One that also proves a behavior is split, and the behavior stays in the
 suite at a small size.
 
-## The whole check runs once, in CI
+## The whole check isn't run ahead of CI
 
 A person or an agent who changes something runs the tests that the change could break, and pushes when
-they pass. The whole check then runs in CI, before the merge, and isn't run beforehand to find out
+they pass. CI then runs its check before the merge. Nobody runs the whole check beforehand to find out
 whether CI will pass: that spends the same minutes twice, on a machine that someone is working on.
 
-The check stays one command, so that anyone can run it where CI can't answer: in a repository without
-CI, to reproduce a failure, or for a suite that needs a machine CI doesn't have.
+The check stays one command, so that anyone can run it in a repository without CI, or to reproduce a
+failure.
 
 ## A new test is seen to fail
 

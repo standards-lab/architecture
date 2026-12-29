@@ -39,22 +39,22 @@ context lints, such as marathon's `lint-context` and `lint-references`, all of t
 fails, and fails if any does; a lint missing from PATH fails the check with a message naming
 `mise install`.
 
-CI runs the check on every pull request into `main` and every push to it, and that is where the whole
-check runs. A developer runs the tests and lints that their change could break, and pushes when they
-pass ([economical tests](../../../principles/economical-tests.md#the-whole-check-runs-once-in-ci)).
-The same command reproduces a failure on their machine. A repository whose CI skips nothing has one `check` job that installs the
-pinned tools with mise and runs `mise run check`; there is no per-module matrix, because the check
-loops over the modules itself. A repository whose CI skips jobs by path, running each part of the
-check only when its paths changed, adds a gate job that always runs, last, and fails when a job it
-needs failed. Its `main` ruleset requires the gate job, so a job skipped by its paths never blocks
-a merge. [docproc's `ci` job](https://github.com/standards-lab/docproc/blob/v0.4.2/.github/workflows/ci.yml)
-is an example. A suite beyond the unit tier that CI runs has a job of its own, which runs
-the suite's mise task; an `integration` job runs on push to `main` and on manual dispatch. A suite
-CI does not run runs on a developer's machine ([tests and documentation](tests-and-docs.md)). A job
-that needs containers runs the same mise task a developer runs, and the task prints the
-containers' logs when it fails. The Go toolchain and golangci-lint versions are pinned in
-`mise.toml`, which CI and a developer's machine both read, so the gate moves only by a deliberate
-bump.
+CI runs the check on every pull request into `main` and every push to it. A developer runs the tests
+and lints that their change could break, pushes when they pass, and leaves the whole check to CI
+([economical tests](../../../principles/economical-tests.md#the-whole-check-isnt-run-ahead-of-ci)).
+The same command reproduces a failure on their machine. A repository whose CI skips nothing has one
+`check` job that installs the pinned tools with mise and runs `mise run check`; there is no
+per-module matrix, because the check loops over the modules itself. A repository whose CI skips jobs
+by path, running each part of the check only when its paths changed, adds a gate job that always
+runs, last, and fails when a job it needs failed. Its `main` ruleset requires the gate job, so a job
+skipped by its paths never blocks a merge. [docproc's `ci`
+job](https://github.com/standards-lab/docproc/blob/v0.4.2/.github/workflows/ci.yml) is an example. A
+suite beyond the unit tier that CI runs has a job of its own, which runs the suite's mise task; an
+`integration` job runs on push to `main` and on manual dispatch. A suite CI does not run runs on a
+developer's machine ([tests and documentation](tests-and-docs.md)). A job that needs containers runs
+the same mise task a developer runs, and the task prints the containers' logs when it fails. The Go
+toolchain and golangci-lint versions are pinned in `mise.toml`, which CI and a developer's machine
+both read, so the gate moves only by a deliberate bump.
 
 ## Currency and upgrade
 
