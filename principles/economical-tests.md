@@ -18,7 +18,7 @@ little more than the list below and a test that is seen to fail.
 A repository keeps a short list of the failures that would cost a person something they can't get
 back, such as lost work, a message sent twice, an action approved that nobody approved, or a secret
 shown on a screen. Beside each, the list names the tests that guard it, and says what no test guards
-yet. A test on the list is never the one removed to save time.
+yet. When tests are cut to save time, the list shows what the cut would give up.
 [spike-rust-clients' list](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/critical-bases.md)
 is an example.
 
@@ -36,9 +36,6 @@ affect, and tests those. A module that nothing in the change reaches gives the s
 before. Tests of load, scale, endurance, and speed are kept apart from the suite, because they take
 long and need a quiet machine. One that also proves a behavior is split, and the behavior stays in the
 suite at a small size.
-
-An author runs the tests of what they touched and leaves the whole check to CI, so that it doesn't run
-twice for one change.
 
 ## A new test is seen to fail
 
