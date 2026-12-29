@@ -39,8 +39,10 @@ context lints, such as marathon's `lint-context` and `lint-references`, all of t
 fails, and fails if any does; a lint missing from PATH fails the check with a message naming
 `mise install`.
 
-CI runs the same check, so the gate is the one a developer runs, on every pull request into `main`
-and every push to it. A repository whose CI skips nothing has one `check` job that installs the
+CI runs the check on every pull request into `main` and every push to it, and that is where the whole
+check runs. A developer runs the tests and lints that their change could break, and pushes when they
+pass ([economical tests](../../../principles/economical-tests.md#the-whole-check-runs-once-in-ci)).
+The same command reproduces a failure on their machine. A repository whose CI skips nothing has one `check` job that installs the
 pinned tools with mise and runs `mise run check`; there is no per-module matrix, because the check
 loops over the modules itself. A repository whose CI skips jobs by path, running each part of the
 check only when its paths changed, adds a gate job that always runs, last, and fails when a job it
