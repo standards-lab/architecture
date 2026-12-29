@@ -21,6 +21,7 @@ a principle, tightening it for its own scope, and never loosen it.
 - [Rolling currency](rolling-currency.md)
 - [Development-time secrets](development-secrets.md)
 - [Validation-first layering](validation-first.md)
+- [Economical tests](economical-tests.md)
 - [Context architecture](context-architecture.md)
 - [A standalone tool beside the library](tool-beside-library.md)
 - [A service's client module](service-client-module.md)
