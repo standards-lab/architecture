@@ -40,12 +40,11 @@ same one, and one place runs it. Selecting text and turning the wheel stay in th
 
 ## A press acts on what the person saw
 
-Things move while a person reaches for them. A click ends on the control that it began on, and a key presses
-only a control that a frame has shown to have the focus. A press that can't be taken back, such as an
-approval, counts only once its button has stood where it is for a moment, and the button looks disabled until
-then. The moment was half a second in the one place that needed it.
+A native client keeps [this rule](../../../principles/interfaces.md) itself, since no browser does any of it. A key
+presses only a control that a frame has shown to have the focus. The moment that a button has to stand before
+an approval counts was half a second in the one place that needed it.
 [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
-holds these rules.
+holds both, and that a click ends on the control that it began on, which a browser sees to by itself.
 
 ## Every control has a name
 
