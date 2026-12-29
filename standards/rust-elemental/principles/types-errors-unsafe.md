@@ -7,13 +7,13 @@ level: rust-elemental
 
 # Types, errors, and unsafe code
 
-What the compiler and Clippy can hold is left to them, and a reviewer reads for the rest.
+Clippy and the compiler hold the parts on errors, `unsafe`, and lints. Review and tests hold the first.
 
 ## Outside data becomes a type once
 
 Data from outside is parsed once, at the edge, into types that can't hold an invalid state: an id type
-for each kind of id, an enum for a state, and private fields where two fields limit each other. What
-can't be read costs as little as possible:
+for each kind of id, an enum for a state, and private fields where two fields limit each other. Nothing
+wrong gets past the edge, and what can't be read there costs as little as possible:
 
 - An entry of a list that can't be read costs its own row, which is shown with its id. A single read
   fails whole.
@@ -35,7 +35,7 @@ is an example. Before it, one bad entry failed its page and every page after it.
 `unsafe` is denied for the whole workspace. A function that calls the platform may allow it for itself, by
 `#[expect(unsafe_code, reason = "…")]`, with a `// SAFETY:` comment on each block. `expect` is used and
 not `allow`, because it warns once it is no longer needed.
-[`confine.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video-helper/src/confine.rs)
+[`leave` in `talk.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video-helper/src/talk.rs)
 is an example.
 
 ## The lints

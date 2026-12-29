@@ -20,10 +20,10 @@ it, and is tested there without a window. Components paint through the window co
 holds the rules every backend has to pass, and a second backend without a window is what shows that the
 contract isn't the first one's.
 
-## Everything a person does is a command
+## What a control does is a command
 
-A command is plain data. A click, a key, a menu, an accessibility tool, and a test all send the same one,
-and one place runs it.
+A command is plain data. A click on a control, its key, a menu, an accessibility tool, and a test all send the
+same one, and one place runs it. Selecting text and turning the wheel stay in the widget.
 
 - **One router decides what a key means,** knowing where the focus is. A widget acts on keys by itself
   only to edit text.
@@ -33,29 +33,31 @@ and one place runs it.
 - **The client never repeats a change by itself.** What became of it is read, or said not to be known, and
   the person decides. Sending a rename twice sets the same name, and still undoes what somebody else did
   in between.
+- **A write that sets a value says what it expects to find,** so it never overwrites someone else's change.
 - **A command that needs confirming fails with an error that says what to confirm,** and is sent again
   with it.
 
 ## A press acts on what the person saw
 
-Things move while a person reaches for them. A click ends on the control that it began on. A key presses
-only a control that a frame has shown to have the focus. A press on something that can't be taken back,
-such as an approval, counts only once that button has stood where it is for half a second, and the button
-looks disabled until then.
+Things move while a person reaches for them. A click ends on the control that it began on, and a key presses
+only a control that a frame has shown to have the focus. A press that can't be taken back, such as an
+approval, counts only once its button has stood where it is for a moment, and the button looks disabled until
+then. The moment was half a second in the one place that needed it.
 [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
-holds these rules, with no drawing and no clock of its own, so they are tested with values.
+holds these rules.
 
 ## Every control has a name
 
 Every control is reached by the keyboard, and has a name and a role in the accessibility tree. No two
-things on a page have the same name. The contract walks every state of the app and fails on a control
-that breaks either, so the rule doesn't rest on anyone remembering it. For that, every screen and state
-opens directly in a development build.
+things on a page have the same name. The rules are written once, in the contract. They run on small programs
+for the components, and on the app's own states for its names, where a new screen is most likely to break
+them. For that, every screen and state opens directly in a development build.
 
 ## The host's own ways
 
 A program ends, stores its files, trusts certificates, and opens links as its system expects, by an open
 standard where there is one and by the host's published contract where there is none.
-[A table of the hosts](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/hosts.md)
-is an example. The client goes by the certificates that the system trusts, and has no setting that turns
-the check off.
+[A table of what each host expects](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/hosts.md)
+is where a client starts. Only Linux's column was built and used, apart from certificates, which are tested on
+Linux, macOS, and Windows. The client goes by the certificates that the system trusts, and has no setting that
+turns the check off.

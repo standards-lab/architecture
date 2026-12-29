@@ -8,10 +8,10 @@ level: rust-elemental
 # Dependencies
 
 How a Rust Elemental crate applies the [dependency line](../README.md#the-dependency-line). A crate
-brings its own dependencies with it, so the count that matters is of the whole graph, on each system
-that the client runs on, and not of the lines in one manifest.
-[The choice of an HTTP library](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/decisions/0005-transport.md)
-is an example: four candidates counted on four systems before one was taken.
+brings its own dependencies with it, so what is counted is the whole graph, on each system that the
+client runs on, and not the lines in one manifest. The count is weighed and doesn't decide alone:
+[the choice of an HTTP library](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/decisions/0005-transport.md)
+turned down the one with the fewest crates, because it couldn't cancel a request that was waiting.
 
 ## Licenses
 
@@ -29,31 +29,32 @@ Rust links statically by default, which is why an LGPL crate built into the prog
 whoever reviews a new `-sys` crate says which library it binds, by what license, and whether that is
 kept apart.
 
-## One crate names a library
+## One crate for a library that does a layer's work
 
-An outside library is a dependency of one crate, and is named in one of its modules. No type of it
-appears in that crate's interface, except where a backend hands its framework what the framework asks
-for. The workspace's `deny.toml` lists, for each library that matters, the crates that may depend on it,
-so a second use fails the check.
-[`transport.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/transport.rs)
-is an example: it alone names the HTTP and TLS libraries.
+A library that sends, draws, decodes, or lays out is a dependency of one crate. The workspace's
+[`deny.toml`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/deny.toml)
+lists each such library with the crates that may depend on it, so a second use fails the check. A crate that
+re-exports a listed one is listed too, so nobody reaches it that way. Libraries of plain data and small
+helpers, such as `serde`, aren't listed.
 
-Tokio is the one async runtime. `deny.toml` refuses every other executor, and names by the crate that
-brings it any that a dependency needs for itself.
+Within the crate the library is named in as few modules as its shape allows. For HTTP and TLS that is one,
+[`transport.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/transport.rs).
+A framework that is window, drawing, text, and focus at once can't be held to one.
+
+Tokio is the one async runtime. `deny.toml` refuses the others, and names by the crate that brings it any
+executor that a dependency needs for itself.
 
 ## A library that a system may lack
 
-The program never links a library that a system may lack, because a program whose linked library is
-missing doesn't start. A small helper program links it, and the client starts the helper when the
-feature is first used. One module owns the question of whether the library is there and good enough,
-and answers *ready*, *missing*, *too old*, or *failed, and why*. Where it isn't ready, the client says
-what to install, installs nothing itself, and still lets a person save the file or open it in another
-program.
-[`native-video`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video/src/lib.rs)
-is an example.
+The program never links a library that a system may lack, because a program whose linked library is missing
+doesn't start. A small helper program links it, and the client starts the helper when the feature is first
+used. The client then tells apart a library that is missing or too old, with the package that has it where
+that is known, from a file that can't be played.
+[`Trouble` in `native-video`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-video/src/trouble.rs)
+is an example, and the only library so far that needed this.
 
 ## A patched crate
 
 A crate that has to be changed is kept in the repository with a file that says what was changed, why,
-and what would let the patch go. `cargo deny` looks up advisories only for crates that come from a
-registry, so the check looks for a patched crate's advisories by itself.
+and what would let the patch go. The check looks for its advisories by itself, since a tool that reads the
+registry's crates passes over one kept in the repository.

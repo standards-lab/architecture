@@ -32,8 +32,9 @@ its tests and keeps their cost down. In Rust most of that cost is building and l
 
 ## Build output is thrown away
 
-Cargo never deletes old output, and a folder that is used for many branches keeps the output of each.
-One project's folders grew to about a terabyte in ten days. So a worktree has its own target folder, is
-made for one change, and is removed with its output once the change is merged. Two worktrees never share
-a target folder: Cargo names a workspace's members by their path within it, so each would be given the
-other's crates.
+Old output stays in a target folder until somebody deletes it, so a folder that is used for many branches
+keeps the output of each. One had grown to
+[340 GB in eight days](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/context/leading.md).
+So a worktree has its own target folder, is made for one change, and is removed with its output once the
+change is merged. Two worktrees never share a target folder: Cargo names a workspace's members by their path
+within it, so each would be given the other's crates.

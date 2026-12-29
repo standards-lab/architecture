@@ -15,9 +15,9 @@ machine, over the services that the other standards build. Its goal is a set of 
 a client is composed, with the UI framework held behind one of them.
 
 The draft comes from one client,
-[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients), which was built to find it. A
-rule is here because it held there, by a check, by tests, or by review across several crates. A
-second client on the same crates is what would make the standard active.
+[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients). Each page says what holds a rule there:
+a check that refuses what breaks it, tests, or review alone. A second client on the same crates is what
+would make the standard active.
 
 ## The dependency line
 
@@ -26,8 +26,8 @@ dependency footprint](../../principles/minimal-footprint.md):
 
 - **The standard library first.** A crate takes from outside only what the standard library lacks
   and what would be unwise to write, such as TLS, a font shaper, or a media decoder.
-- **One crate names each library.** An outside library is depended on by one crate and named in one
-  of its modules, so replacing it changes that module.
+- **A library that does the work of a layer belongs to one crate.** What sends, draws, decodes, or lays
+  out is a dependency of one crate, so replacing it changes that crate alone.
 - **Tokio, the one async runtime,** and only in the layers that do input and output.
 - **One UI framework, beneath the backend alone.** Components and screens never name it.
 
@@ -42,8 +42,8 @@ The conventions every Rust Elemental crate shares, enhancing the
 - [Dependencies](principles/dependencies.md) states what a crate may depend on, by license and by
   layer, and how a library that a system may lack is used.
 - [Layers and crates](principles/layers-and-crates.md) states that a layer is a crate, that the
-  platform and each app are separate workspaces, and how a crate moves down a layer.
-- [Module interfaces](principles/module-interfaces.md) states what a crate's documentation says, when
+  platform and each app are separate workspaces, what the one root does, and how a crate moves down.
+- [Module interfaces](principles/module-interfaces.md) states how a crate describes itself, when
   a trait exists, and how a constructor takes its inputs.
 - [Types, errors, and unsafe code](principles/types-errors-unsafe.md) states how outside data becomes
   a type, how a library fails, and where `unsafe` may stand.
@@ -51,14 +51,15 @@ The conventions every Rust Elemental crate shares, enhancing the
   has a limit in bytes and in time, and which files are read in a process of their own.
 - [Native clients](principles/native-clients.md) states how a client's state, commands, keys, focus,
   and accessibility are held apart from the framework that draws it.
+- [What a person meets](principles/interface.md) states six rules for what an interface shows, which wait for a
+  web client to show them too.
 - [Tests and builds](principles/tests-and-builds.md) states where tests live, how they are linked and
   run, and how build output is kept small.
 
 ## Member crates
 
-The crates of the platform, from the ground up. Each documents itself: the top of its `src/lib.rs`
-says what it is for, what it owns, and its limits. They live in one repository until a second client
-uses them, and none is released.
+The crates of the platform, from the ground up. The top of each crate's root file says what it is for.
+They live in one repository until a second client uses them.
 
 | Layer | Crate | Purpose |
 |-------|-------|---------|

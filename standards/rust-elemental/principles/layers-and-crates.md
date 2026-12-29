@@ -26,14 +26,27 @@ downward only](../../../principles/downward-dependencies.md). A crate is the uni
 - **The platform and each app are separate workspaces.** No platform crate names an app's, by a
   dependency or by a path.
 - **The check refuses a crossing.** Each workspace's `deny.toml` names, for each crate, the crates that
-  may depend on it. The bans are run a second time without dev-dependencies, so an edge allowed for a
-  test can't be used by the code.
+  may depend on it. The list is the workspace's, and a crate itself still knows nothing of who uses it. For
+  the app's graph the bans are run a second time without dev-dependencies, so an edge allowed for a test
+  can't be used by the code.
   [`deps.sh`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/scripts/check/deps.sh) is an example.
-- **A foundation crate is held to having no I/O.** Its `clippy.toml` refuses the standard library's file,
-  network, process, and environment calls, and the check builds it for WebAssembly. The build alone
-  isn't enough: `std::fs` compiles there and fails only when it is called.
+- **A foundation crate does no I/O.** Its `clippy.toml` refuses the standard library's file, network,
+  process, and environment calls, and the check builds it for WebAssembly. The build alone isn't enough:
+  `std::fs` compiles there and fails only when it is called.
   [`native-tokens`' list](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-tokens/clippy.toml) is an example.
+- **An app ships with no test feature on.** A feature that opens a crate for tests or puts in made-up parts
+  is looked for in the graph of the app as it ships. The app is built by its own name, with `-p`, because
+  a build of the whole workspace turns on the features that any member asks for.
 - **Versions and lints are declared once,** in the workspace's manifest.
+
+## The one root
+
+An app has one [composition root](../../../principles/composition-root.md). It declares each part and what
+that needs, and a coordinator starts them in layers and shuts them down in reverse. The async runtime is made
+there and nowhere beneath, and each thread and task has an owner that ends it. The thread that draws
+only starts work and is told the result, so it never waits.
+[`root.rs`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/mikoshi/mikoshi-app/src/root.rs)
+is an example.
 
 ## How a crate moves down
 

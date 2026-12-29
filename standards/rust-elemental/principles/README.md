@@ -16,4 +16,5 @@ loosen it.
 - [Types, errors, and unsafe code](types-errors-unsafe.md)
 - [Limits on what is read](limits.md)
 - [Native clients](native-clients.md)
+- [What a person meets](interface.md)
 - [Tests and builds](tests-and-builds.md)

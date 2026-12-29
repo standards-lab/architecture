@@ -31,7 +31,9 @@ is an example, with a table of its limits and what a person meets past each.
 
 ## Another program's messages
 
-A message from another program is believed only from the sender that was asked, and for the request that
-was made. A test forges the sender. What reads another program's format is tested on what that program
-writes, and not on the format's specification alone: a drop from a browser was refused because its list
-had no last line ending, which the specification asks for and the browser leaves out.
+Two faults that a review found and the tests hadn't, both in files that come from outside the client:
+
+- A file dialog's answer was checked by the request that it named, and not by who sent it. Any program on the
+  session's bus could have handed over files that the person never chose. The tests forge the sender now.
+- A list of files dropped from a browser was refused because its last line had no ending. The specification
+  asks for one, and the browser leaves it out. The tests use what the browser writes now.

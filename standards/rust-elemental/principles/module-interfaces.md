@@ -23,16 +23,17 @@ The top of a crate's `src/lib.rs` is its page. It says, in this order:
 5. **Limits:** what it refuses, and what it doesn't do.
 
 [`native-lifecycle`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-lifecycle/src/lib.rs)
-is an example. The second heading does the most work: a fact with two owners shows there before it
-shows as a fault.
+is an example. Review alone holds this, and 14 of the client's 23 platform crates have the form.
 
 ## Traits and constructors
 
 - **A trait exists where two implementations do,** a test's among them. The crate that uses it declares
   it.
 - **A constructor takes at most four required inputs,** then one options struct with `Default`. There are
-  no builders. Each field's documentation gives its default's reason.
+  no builders. The documentation of `default` gives the reason for each value.
   [`Options` in `native-http`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/client.rs)
   is an example.
-- **An operation takes and returns plain data,** and lives in the lowest crate that can hold it. It
-  doesn't know who called it, so a view, a key, a test, and a command line can use the same one.
+- **Rules are given facts and give back what is to be done.** What holds them does no I/O and reads no clock:
+  the time is told to it with the event. They can then be tested with values alone.
+  [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
+  is an example, and a check refuses the names of a backend and a clock in it.
