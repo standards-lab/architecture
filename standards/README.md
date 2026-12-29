@@ -17,3 +17,5 @@ implements some other architecture.
   a complete reference architecture on the Go standard library.
 - [Web Elemental](web-elemental/README.md) — the web implementation of the Elemental
   Architecture, a draft: the browser platform first, with Lit its one runtime dependency.
+- [Rust Elemental](rust-elemental/README.md) — the Rust implementation of the Elemental
+  Architecture, a draft: native clients, with the UI framework beneath one crate.
