@@ -37,6 +37,15 @@ before. Tests of load, scale, endurance, and speed are kept apart from the suite
 long and need a quiet machine. One that also proves a behavior is split, and the behavior stays in the
 suite at a small size.
 
+## The whole check isn't run ahead of CI
+
+A person or an agent who changes something runs the tests that the change could break, and pushes when
+they pass. CI then runs its check before the merge. Nobody runs the whole check beforehand to find out
+whether CI will pass: that spends the same minutes twice, on a machine that someone is working on.
+
+The check stays one command, so that anyone can run it in a repository without CI, or to reproduce a
+failure.
+
 ## A new test is seen to fail
 
 A test that passes whatever the code does proves nothing, and nobody notices. So the author breaks the
