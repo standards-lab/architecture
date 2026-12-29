@@ -22,7 +22,7 @@ The top of a crate's `src/lib.rs` is its page. It says, in this order:
 4. **Lets through:** the types of other crates that appear in that interface.
 5. **Limits:** what it refuses, and what it doesn't do.
 
-[`native-lifecycle`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-lifecycle/src/lib.rs)
+[`native-lifecycle`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-lifecycle/src/lib.rs)
 is an example. Review alone holds this, and 14 of the client's 23 platform crates have the form.
 
 ## Traits and constructors
@@ -31,9 +31,9 @@ is an example. Review alone holds this, and 14 of the client's 23 platform crate
   it.
 - **A constructor takes at most four required inputs,** then one options struct with `Default`. There are
   no builders. The documentation of `default` gives the reason for each value.
-  [`Options` in `native-http`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/client.rs)
+  [`Options` in `native-http`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-http/src/client.rs)
   is an example.
 - **Rules are given facts and give back what is to be done.** What holds them does no I/O and reads no clock:
   the time is told to it with the event. They can then be tested with values alone.
-  [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
+  [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-interaction/src/lib.rs)
   is an example, and a check refuses the names of a backend and a clock in it.

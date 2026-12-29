@@ -14,7 +14,7 @@ same team wrote: a fault there, or something else answering in its place, sends 
 - **A network client** limits the whole request, a stream's silence, the size of an answer, the size of a
   refusal, and the size of one event. A refusal's body is limited apart, since it is read when something
   has already gone wrong.
-  [`Options` in `native-http`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-http/src/client.rs)
+  [`Options` in `native-http`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-http/src/client.rs)
   is an example.
 - **A silent stream is timed across cancelled reads.** A reader that gives up and asks again would
   otherwise start the time anew on each try, and never see that the stream is dead.
@@ -26,7 +26,7 @@ A decoder that can be neither stopped nor held to a memory from within runs in a
 started for one piece of work and ended with it. The process gives up all rights that its work doesn't
 need before it reads the file, and where the system can't hold it to that, the crate says so in its
 documentation. A file made to do harm then costs that process, and not the one a person works in.
-[`native-pdf`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-pdf/src/lib.rs)
+[`native-pdf`](https://github.com/JaimeStill/spike-rust-clients/blob/spike-end/native/native-pdf/src/lib.rs)
 is an example, with a table of its limits and what a person meets past each.
 
 ## Another program's messages
