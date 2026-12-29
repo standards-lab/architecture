@@ -49,6 +49,9 @@ architecture's.
 - [Web Elemental](standards/web-elemental/README.md) is the web implementation of the Elemental
   Architecture, a draft: the browser platform first, with the smallest deliberate dependency
   surface. Its README catalogs its member repositories by tier.
+- [Rust Elemental](standards/rust-elemental/README.md) is the Rust implementation of the Elemental
+  Architecture, a draft: native clients on a person's own machine, with the UI framework held
+  behind one crate. Its README catalogs its member crates by layer.
 
 ## What belongs here
 
