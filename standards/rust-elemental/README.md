@@ -51,8 +51,6 @@ The conventions every Rust Elemental crate shares, enhancing the
   has a limit in bytes and in time, and which files are read in a process of their own.
 - [Native clients](principles/native-clients.md) states how a client's state, commands, keys, focus,
   and accessibility are held apart from the framework that draws it.
-- [What a person meets](principles/interface.md) states six rules for what an interface shows, which wait for a
-  web client to show them too.
 - [Tests and builds](principles/tests-and-builds.md) states where tests live, how they are linked and
   run, and how build output is kept small.
 
