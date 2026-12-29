@@ -11,7 +11,9 @@ Testing runs in two tiers. The unit tier is what each repository's check runs: h
 black-box, on every pull request. The integration and acceptance suites run a real process or
 a real engine, each behind its own task or CI job. A test proves a behavior only if it can
 fail: a green test that is tautological, structure-sensitive, or unable to fail lies, and review
-rewrites or deletes it.
+rewrites or deletes it. What is worth testing is
+[economical tests](../../../principles/economical-tests.md); this page states how Go Elemental
+repositories write, place, and run them.
 
 ## The unit tier: black-box and hermetic
 
