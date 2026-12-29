@@ -7,7 +7,7 @@ level: rust-elemental
 
 # Tests and builds
 
-What is worth testing, and when each test runs, is
+What is worth testing is
 [economical tests](../../../principles/economical-tests.md). This page states how a Rust workspace writes
 its tests and keeps their cost down. In Rust most of that cost is building and linking, and not running.
 
