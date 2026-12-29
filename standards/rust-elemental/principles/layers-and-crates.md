@@ -30,9 +30,10 @@ downward only](../../../principles/downward-dependencies.md). A crate is the uni
   the app's graph the bans are run a second time without dev-dependencies, so an edge allowed for a test
   can't be used by the code.
   [`deps.sh`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/scripts/check/deps.sh) is an example.
-- **A foundation crate does no I/O.** Its `clippy.toml` refuses the standard library's file, network,
-  process, and environment calls, and the check builds it for WebAssembly. The build alone isn't enough:
-  `std::fs` compiles there and fails only when it is called.
+- **A foundation crate does no I/O.** Two things can hold it to that: a `clippy.toml` of its own that refuses
+  the standard library's file, network, process, and environment calls, and a build for WebAssembly in the
+  check. The build alone isn't enough: `std::fs` compiles there and fails only when it is called. In the
+  client three of the five have the list, and four the build.
   [`native-tokens`' list](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-tokens/clippy.toml) is an example.
 - **An app ships with no test feature on.** A feature that opens a crate for tests or puts in made-up parts
   is looked for in the graph of the app as it ships. The app is built by its own name, with `-p`, because

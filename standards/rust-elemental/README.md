@@ -15,8 +15,8 @@ machine, over the services that the other standards build. Its goal is a set of 
 a client is composed, with the UI framework held behind one of them.
 
 The draft comes from one client,
-[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients). Each page says what holds a rule there:
-a check that refuses what breaks it, tests, or review alone. A second client on the same crates is what
+[spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients). A rule is
+here because it held in that client's code, by a check, by tests, or by review. A second client on the same crates is what
 would make the standard active.
 
 ## The dependency line
@@ -26,8 +26,8 @@ dependency footprint](../../principles/minimal-footprint.md):
 
 - **The standard library first.** A crate takes from outside only what the standard library lacks
   and what would be unwise to write, such as TLS, a font shaper, or a media decoder.
-- **A library that does the work of a layer belongs to one crate.** What sends, draws, decodes, or lays
-  out is a dependency of one crate, so replacing it changes that crate alone.
+- **A library that does the work of a layer is kept to that layer,** and to one crate where it can be. The
+  check names the crates that may depend on it, so replacing it changes those alone.
 - **Tokio, the one async runtime,** and only in the layers that do input and output.
 - **One UI framework, beneath the backend alone.** Components and screens never name it.
 

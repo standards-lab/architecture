@@ -33,7 +33,8 @@ same one, and one place runs it. Selecting text and turning the wheel stay in th
 - **The client never repeats a change by itself.** What became of it is read, or said not to be known, and
   the person decides. Sending a rename twice sets the same name, and still undoes what somebody else did
   in between.
-- **A write that sets a value says what it expects to find,** so it never overwrites someone else's change.
+- **A write that sets a value says what it expects to find,** wherever the service gives a version to say it
+  by. The service then refuses it if somebody else changed the value first.
 - **A command that needs confirming fails with an error that says what to confirm,** and is sent again
   with it.
 

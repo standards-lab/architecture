@@ -29,11 +29,13 @@ Rust links statically by default, which is why an LGPL crate built into the prog
 whoever reviews a new `-sys` crate says which library it binds, by what license, and whether that is
 kept apart.
 
-## One crate for a library that does a layer's work
+## A library stays in its layer
 
-A library that sends, draws, decodes, or lays out is a dependency of one crate. The workspace's
+A library that does the work of a layer, such as sending, drawing, or decoding, is a dependency of the
+crates that the check names for it, and of one alone where that can be. HTTP, the PDF renderer, and layout
+have one crate each, while TLS has a second for the test service. The workspace's
 [`deny.toml`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/deny.toml)
-lists each such library with the crates that may depend on it, so a second use fails the check. A crate that
+holds the names, so a use elsewhere fails the check. A crate that
 re-exports a listed one is listed too, so nobody reaches it that way. Libraries of plain data and small
 helpers, such as `serde`, aren't listed.
 

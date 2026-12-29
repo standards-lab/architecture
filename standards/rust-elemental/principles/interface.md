@@ -7,8 +7,7 @@ level: rust-elemental
 
 # What a person meets
 
-Rules for what an interface shows, each from something that went wrong while a person used a client, and
-each held there by a test. Nothing in them is particular to Rust. They stand here because a native client is
+Rules for what an interface shows, each from something that went wrong while a person used a client. Nothing in them is particular to Rust. They stand here because a native client is
 where they held, and they belong to the architecture once a web client has shown them too.
 
 - **What sets a row apart follows its name directly.** A status at the far edge of a wide list is read with
@@ -26,5 +25,5 @@ where they held, and they belong to the architecture once a web client has shown
   calls what the key does passes while the key is dead.
 
 [The design principles of spike-rust-clients](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/docs/design-principles.md)
-name what taught each rule and the tests that hold it, in rows D4, D6, D9, D16, D18, and D29. The page has
+name what taught each rule, and the tests where there are any, in rows D4, D6, D9, D16, D18, and D29. The page has
 others that were only begun.
