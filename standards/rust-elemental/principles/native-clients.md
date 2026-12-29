@@ -44,7 +44,7 @@ A native client keeps [this rule](../../../principles/interfaces.md) itself, sin
 presses only a control that a frame has shown to have the focus. The moment that a button has to stand before
 an approval counts was half a second in the one place that needed it.
 [`native-interaction`](https://github.com/JaimeStill/spike-rust-clients/blob/1c754aee/native/native-interaction/src/lib.rs)
-holds both, and that a click ends where it began.
+holds both, and that a click ends on the control that it began on, which a browser sees to by itself.
 
 ## Every control has a name
 
